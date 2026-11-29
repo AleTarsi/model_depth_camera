@@ -118,7 +118,7 @@ Note that if the background is shiny as well, the depth can be corrupted, e.g.:
 
 |RGB|Depth w/ Reflecting Background (Metal049A)| 
 |---|---| 
-|<img src="assets/Reflect_degraded_depthRGB.png" width=250/>|<img src="assets/Reflect_degraded_depth.png" width=4000/>| 
+|<img src="assets/Reflect_degraded_depthRGB.png" width=400/>|<img src="assets/Reflect_degraded_depth.png" width=400/>| 
 
 
 
