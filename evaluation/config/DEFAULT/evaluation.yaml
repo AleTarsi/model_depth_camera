@@ -1,0 +1,6 @@
+###################### POSE EVALUATION #####################
+# Scores a pose_estimation run (pose_estimation/local_data/<timestamp>/estimates.json) against the
+# ground-truth obj2cam in each scene's labels.json.
+num_points: 2000        # mesh surface samples used for ADD / ADD-S
+adds_threshold: 0.1     # success if ADD-S < threshold * object diameter (BOP convention)
+rand_seed: 0                 # surface sampling, so ADD / ADD-S are reproducible

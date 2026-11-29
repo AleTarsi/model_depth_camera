@@ -1,0 +1,17 @@
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+
+__pycache__/
+.vscode/
+local_data/
+install/
+log/
+build/
+
+*.egg
+*.egg-info
+
+
+!local_data/cc_textures/Travertine009/

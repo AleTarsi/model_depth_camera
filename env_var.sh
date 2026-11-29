@@ -1,0 +1,11 @@
+# PROJECT ROOT
+export PROJ_ROOT_DIR=$PIXI_PROJECT_ROOT
+
+# SETUP NAME
+export SETUP_NAME="DEFAULT"
+
+# Directories
+export CAMERA_DIR="$PROJ_ROOT_DIR/camera"
+export SCENE_CONSTRUCTOR_DIR="$PROJ_ROOT_DIR/scene_constructor"
+export POSE_ESTIMATION_DIR="$PROJ_ROOT_DIR/pose_estimation"
+export EVALUATION_DIR="$PROJ_ROOT_DIR/evaluation"

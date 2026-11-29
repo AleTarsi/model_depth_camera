@@ -1,0 +1,30 @@
+###################### INPUTS #####################
+# that are run through the same pipeline, so the camera model is the only thing that changes.
+depth_inputs: ["ideal_depth", "degradated_depth"]
+min_visible_pixels: 300   # skip parts that are (almost) fully occluded in the instance mask
+min_scene_points: 30      # skip a part if fewer valid depth points survive (e.g. glare holes)
+rand_seed: 0              # mesh surface sampling of the models
+
+# MODEL (object mesh)
+model:
+  num_samples: 20000      # points sampled on the mesh surface before voxelisation
+  voxel_size: 0.004       # m
+
+# SCENE (masked depth -> point cloud)
+scene:
+  voxel_size: 0.004       # m, ~1.3 px at 1.4 m for the D435i at 640x480
+  max_depth_deviation: 0.15  # m, drop points farther than this from the median depth of the mask
+
+# HYPOTHESES (PCA axis)
+hypotheses:
+  elongation_ratio: 2.0   # var(axis 1) / var(axis 2) above this: trust the main axis only, else try all 3
+  roll_step_deg: 5        # sampling of the rotation about the aligned axis
+  axial_step: 0.01        # m, shifts along the axis when the visible part is shorter than the model
+  num_refined: 10         # best-scoring hypotheses passed to ICP
+
+# REFINEMENT
+icp:
+  enabled: true
+  max_iterations: 30
+  max_correspondence_distance: 0.01  # m
+  fitness_distance: 0.005            # m, scene points closer than this to the model count as inliers (= hypothesis score)

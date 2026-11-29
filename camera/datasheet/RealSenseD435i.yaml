@@ -1,0 +1,26 @@
+RealSenseD435i:
+  resolution: [640, 480] # Assuming RGB and Depth are the same resolution
+  # RGB module: OV2740
+  focal_length: 1.93 # mm
+  sensor_dimensions: [2.7288, 1.5498] # mm
+  baseline: 0.05 # m
+  depth_unit: 0.001 # m per unit of the depth image passed in (mm)
+
+  # NOT USED:
+  # Stereo module:OV9282 -> stream aligned to RGB sensor when using the camera
+  # focal_length_stereo: 1.93 # mm
+  # sensor_dimensions_stereo: [3.896, 2.453] # mm 
+  
+  # Error characterization
+  noise_consts:
+    # Datasheet values
+    z_accuracy_bias: 0.02       # Z-accuracy: |signed median error| <= 2 %, one offset per scene
+    spatial_noise: 0.02         # RMS error <= 2 %, per-pixel spread of the SGM error pattern
+    invalid_pixels_rate: 0.01   # fill rate >= 99 %
+
+    # Modelling choices
+    glare_blob_size: 3          # size of the invalid-pixel blobs
+    glare_val: 210 # mean RGB above which a metal pixel is glare
+
+    # NOT USED:
+    # temporal_noise: 0.01        # <= 1 %

@@ -1,0 +1,31 @@
+[workspace]
+authors = ["tarsi <tarsi@isir.upmc.fr>"]
+channels = ["conda-forge"]
+name = "pixi_env"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[activation]
+# Setup environment variables when the environment is activated
+scripts = ["env_var.sh"]
+
+[tasks]
+test_render = { cmd = "blenderproc run scene_constructor/tests/test_render.py", description = "Run render tests" }
+render = { cmd = "python scene_constructor/aluminium_profile/src/aluminium_profile.py", description = "Run the render pipeline" }
+download_textures = { cmd = "blenderproc download cc_textures local_data/cc_textures", description = "Download textures" }
+pose_estimation = { cmd = "python pose_estimation/src/run_pose_estimation.py", description = "Run PCA-axis + ICP pose estimation on ideal vs. degraded depth" }
+evaluation = { cmd = "python evaluation/src/run_evaluation.py", description = "Evaluate the latest pose estimation run against the ground truth" }
+experiment = { cmd = "./evaluation/run_evaluation.sh"}
+
+[dependencies]
+python = "==3.11"
+
+[pypi-dependencies]
+# Local packages
+camera = { path = "./camera", editable = true }
+pose_estimation = { path = "./pose_estimation", editable = true }
+# External packages
+blenderproc = ">=2.8.0, <3"
+trimesh = ">=5.2.0, <6"
+scipy = ">=1.17.1, <2"
+opencv-python = ">=5.0.0.93, <6"

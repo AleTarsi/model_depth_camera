@@ -1,0 +1,24 @@
+###################### OBJECT CONFIGURATION #####################
+obj_class: AluminiumProfile
+# obj_type: "40Series-4001" # Type of aluminium profile, e.g., "40Series-4001". If not given a random type will be selected.
+num_objects_range: 
+  min: 1
+  max: 50
+size_range: # Scalar as the aluminium profile is a 1D object
+  min: 0.05 #meters
+  max: 0.35 #meters
+position_range:
+  min: [-0.3, -0.3, 0.25] # meters
+  max: [0.3, 0.3, 1.5] # meters
+rpy_range:
+  min: [0, 0, 0] # Euler angles in deg
+  max: [360, 0, 360] # Euler angles in deg
+
+max_placement_attempts: 100
+
+###################### SCENE CONFIGURATION #####################
+# lighting:
+#   type: ["plane"] # Type of light source, e.g., "point", "directional", "spot", etc.
+#   position: [0, 0, 1] # Position of the light source in the scene
+#   intensity: 1000 # Intensity of the light source
+#   color: [1, 1, 1] # Color of the light source in RGB format
